@@ -1,0 +1,27 @@
+# Secrets (never commit .env files; .env.example is safe)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend build output
+node_modules/
+dist/
+build/
+.vite/
+
+# Generated / tooling artifacts
+.archify/
+artifacts/api-server/artifacts/
+*.log
+.DS_Store
+Thumbs.db

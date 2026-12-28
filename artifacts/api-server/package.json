@@ -1,0 +1,14 @@
+{
+  "name": "@workspace/api-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+    "db:migrate": "uv run alembic upgrade head",
+    "db:makemigrations": "uv run alembic revision --autogenerate",
+    "install:python": "uv sync"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

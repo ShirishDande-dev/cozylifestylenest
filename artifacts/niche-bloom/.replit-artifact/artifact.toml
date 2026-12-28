@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Niche Bloom Blog"
+version = "1.0.0"
+id = "artifacts/niche-bloom"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22080
+
+[services.development]
+run = "pnpm --filter @workspace/niche-bloom run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/niche-bloom", "run", "build" ]
+publicDir = "artifacts/niche-bloom/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22080"
+BASE_PATH = "/"
