@@ -1,22 +1,18 @@
 from __future__ import annotations
 
 import secrets
-from pathlib import Path
 
 import aiofiles
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 
 from app.core.config import settings
+from app.core.paths import UPLOAD_DIR
 from app.models.user import User
 from app.schemas.upload import UploadResponse
 from app.utils.deps import require_editor
 from app.utils.image_processor import MAX_BYTES, render_variants, validate_upload
 
 router = APIRouter(prefix="/uploads", tags=["uploads"])
-
-# Resolved relative to the app package so it matches app.main's STATIC_DIR
-# (/app/static/uploads inside Docker, bind-mounted to ./static on the host).
-UPLOAD_DIR = Path(__file__).resolve().parents[4] / "static" / "uploads"
 
 
 @router.post(

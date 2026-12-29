@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,15 +10,11 @@ from fastapi.staticfiles import StaticFiles
 from app.api.v1.api import api_router
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
+from app.core.paths import STATIC_DIR
 from app.db.session import engine
 
 configure_logging()
 log = get_logger("app.main")
-
-STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
-STATIC_DIR.mkdir(parents=True, exist_ok=True)
-(STATIC_DIR / "uploads").mkdir(exist_ok=True)
-(STATIC_DIR / "pins").mkdir(exist_ok=True)
 
 
 @asynccontextmanager

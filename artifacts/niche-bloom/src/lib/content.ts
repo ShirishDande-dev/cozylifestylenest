@@ -136,6 +136,19 @@ function parseFrontmatter(raw: string): {
   return { data, content: content.trim() };
 }
 
+function normalizeAssetUrl(url: string | undefined): string {
+  if (!url) return "";
+  // Posts seeded locally store http://localhost:8080/api/static/... URLs.
+  // On a deployed origin, rewrite those to same-origin paths so images load.
+  const isDeployed =
+    typeof window !== "undefined" &&
+    !["localhost", "127.0.0.1"].includes(window.location.hostname);
+  if (isDeployed) {
+    return url.replace(/^https?:\/\/localhost:8080(?=\/api\/static\/)/i, "");
+  }
+  return url;
+}
+
 function convertBackendPost(bp: BackendPost, niche: string): Post {
   return {
     title: bp.title,
@@ -143,7 +156,7 @@ function convertBackendPost(bp: BackendPost, niche: string): Post {
     description: bp.description || "",
     tags: bp.tags || [],
     category: undefined,
-    coverImage: bp.cover_image_url || "",
+    coverImage: normalizeAssetUrl(bp.cover_image_url),
     pinterestImage: bp.pinterest_image_url || "",
     readTime: `${bp.read_time || 5} min read`,
     affiliateLinks: [],

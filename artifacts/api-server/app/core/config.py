@@ -130,7 +130,9 @@ class Settings(BaseSettings):
             "prepared_statement_cache_size": 0,
         }
         sslmode = stripped.get("sslmode", "").lower()
-        if sslmode in {"require", "verify-ca", "verify-full"}:
+        if sslmode == "require":
+            args["ssl"] = "require"
+        elif sslmode in {"verify-ca", "verify-full"}:
             args["ssl"] = True
         return args
 

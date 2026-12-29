@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "artifacts/niche-bloom",
+      "framework": "vite",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist/public",
+      "rewrites": [
+        {
+          "source": "/((?!assets/|images/|favicon\\.svg|opengraph\\.jpg).*)",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    "api": {
+      "root": "artifacts/api-server",
+      "entrypoint": "app.main:app"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
