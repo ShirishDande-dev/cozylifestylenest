@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "Niche Bloom Blog"
+title = "The Daily Curator"
 version = "1.0.0"
 id = "artifacts/niche-bloom"
 router = "path"

@@ -1,4 +1,5 @@
-"""Vercel ASGI entrypoint for the Niche Bloom FastAPI backend.
+
+"""Vercel ASGI entrypoint for The Daily Curator FastAPI backend.
 
 Vercel's FastAPI detector looks for a top-level ``app`` in the project-root
 ``main.py``. The real application lives in ``artifacts/api-server/app/main.py``,

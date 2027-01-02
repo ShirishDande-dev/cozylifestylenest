@@ -469,7 +469,7 @@ export function renderMarkdown(content: string): JSX.Element[] {
               />
               <PinterestPinButton
                 imageUrl={block.src}
-                description={block.alt || block.caption || "Saved from Niche Bloom"}
+                description={block.alt || block.caption || "Saved from The Daily Curator"}
               />
             </div>
             {block.caption && (

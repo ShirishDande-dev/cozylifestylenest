@@ -1,4 +1,4 @@
-# Niche Bloom — project notes for Replit Agent
+# The Daily Curator — project notes for Replit Agent
 
 ## Architecture (Apr 2026)
 

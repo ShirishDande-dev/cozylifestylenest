@@ -21,7 +21,7 @@ export function RichPinsHead({ post, pinImageUrl }: RichPinsHeadProps) {
       ["property", "og:image:height", "1500"],
       ["property", "og:image:alt", post.title],
       ["property", "article:published_time", post.date],
-      ["property", "article:author", "Niche Bloom"],
+      ["property", "article:author", "The Daily Curator"],
       ["property", "article:section", post.niche],
       ["name", "description", post.description],
       ["name", "pinterest-rich-pin", "true"],

@@ -10,7 +10,7 @@ export function Navbar() {
   const [location] = useLocation();
   const nicheConfig = useNicheConfig();
 
-  const logoText = nicheConfig?.logoText ?? "Niche Bloom";
+  const logoText = nicheConfig?.logoText ?? "The Daily Curator";
   const brandColor = nicheConfig?.brandColor ?? "#b45309";
 
   const isActive = (path: string) => {

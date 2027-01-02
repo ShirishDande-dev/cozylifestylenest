@@ -136,8 +136,23 @@ function parseFrontmatter(raw: string): {
   return { data, content: content.trim() };
 }
 
+const API_ORIGIN = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+
 function normalizeAssetUrl(url: string | undefined): string {
   if (!url) return "";
+  // Backend static assets are returned as root-relative /api/static/... paths.
+  // When the API runs on a different origin (local dev), prefix it so the
+  // browser fetches the image from FastAPI rather than the Vite dev server.
+  if (url.startsWith("/")) {
+    if (
+      API_ORIGIN &&
+      typeof window !== "undefined" &&
+      API_ORIGIN !== window.location.origin
+    ) {
+      return `${API_ORIGIN}${url}`;
+    }
+    return url;
+  }
   // Posts seeded locally store http://localhost:8080/api/static/... URLs.
   // On a deployed origin, rewrite those to same-origin paths so images load.
   const isDeployed =
@@ -157,7 +172,7 @@ function convertBackendPost(bp: BackendPost, niche: string): Post {
     tags: bp.tags || [],
     category: undefined,
     coverImage: normalizeAssetUrl(bp.cover_image_url),
-    pinterestImage: bp.pinterest_image_url || "",
+    pinterestImage: normalizeAssetUrl(bp.pinterest_image_url),
     readTime: `${bp.read_time || 5} min read`,
     affiliateLinks: [],
     slug: bp.slug,

@@ -19,7 +19,7 @@ export function Footer() {
   const nicheConfig = useNicheConfig();
 
   const brandColor = nicheConfig?.brandColor ?? "#b45309";
-  const logoText = nicheConfig?.logoText ?? "Niche Bloom";
+  const logoText = nicheConfig?.logoText ?? "The Daily Curator";
   const social = nicheConfig?.social ?? {
     pinterest: "https://pinterest.com",
     instagram: "https://instagram.com",
@@ -97,7 +97,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-stone-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-stone-500">
-          <span>© {new Date().getFullYear()} Niche Bloom. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} The Daily Curator. All rights reserved.</span>
           {nicheConfig && (
             <span style={{ color: brandColor }}>
               {nicheConfig.monetization.amazonTag}

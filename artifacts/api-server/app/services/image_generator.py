@@ -73,7 +73,7 @@ class PinImageGenerator:
             draw.text((x, y), line, fill=brand_color, font=title_font)
 
         # Draw footer text
-        footer_text = "Niche Bloom"
+        footer_text = "The Daily Curator"
         bbox = draw.textbbox((0, 0), footer_text, font=footer_font)
         text_width = bbox[2] - bbox[0]
         footer_x = (self.WIDTH - text_width) // 2

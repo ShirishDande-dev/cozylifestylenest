@@ -32,7 +32,7 @@ export function PostSidebar({ currentPost }: PostSidebarProps) {
             N
           </div>
           <div>
-            <p className="font-semibold text-stone-800 text-sm">Niche Bloom</p>
+            <p className="font-semibold text-stone-800 text-sm">The Daily Curator</p>
             <p className="text-xs text-stone-400">Home & Travel Curator</p>
           </div>
         </div>

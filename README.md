@@ -1,4 +1,4 @@
-# Niche Bloom
+# The Daily Curator
 
 A multi-niche AI-assisted blogging platform.
 

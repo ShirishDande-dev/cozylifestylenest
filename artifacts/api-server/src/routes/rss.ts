@@ -48,7 +48,7 @@ router.get("/rss", (req, res) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Niche Bloom</title>
+    <title>The Daily Curator</title>
     <link>${baseUrl}</link>
     <description>Curated content for home decor lovers and budget travelers.</description>
     <language>en-us</language>

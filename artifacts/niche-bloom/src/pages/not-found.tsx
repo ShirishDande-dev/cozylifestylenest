@@ -8,7 +8,7 @@ export default function NotFound() {
 
   const brandColor = nicheConfig?.brandColor ?? "#92400e";
   const brandColorLight = nicheConfig?.brandColorLight ?? "#fef3c7";
-  const logoText = nicheConfig?.logoText ?? "Niche Bloom";
+  const logoText = nicheConfig?.logoText ?? "The Daily Curator";
 
   const nicheMatch = location.match(/^\/sites\/([^/]+)/);
   const nicheId = nicheMatch?.[1];

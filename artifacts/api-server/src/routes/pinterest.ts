@@ -97,7 +97,7 @@ function buildSvg(p: PinParams): string {
 
 router.get("/og/pinterest", async (req, res) => {
   const title = String(req.query.title ?? "Untitled Post");
-  const brand = String(req.query.brand ?? "Niche Bloom");
+  const brand = String(req.query.brand ?? "The Daily Curator");
   const brandColor = String(req.query.brandColor ?? "#92400e");
   const niche = String(req.query.niche ?? "Tips");
   const background = req.query.background

@@ -1,6 +1,6 @@
-# Niche Bloom — FastAPI Backend
+# The Daily Curator — FastAPI Backend
 
-A FastAPI backend for the Niche Bloom multi-niche blogging platform. Replaces the prior Express server.
+A FastAPI backend for The Daily Curator multi-niche blogging platform. Replaces the prior Express server.
 
 ## Architecture decisions
 

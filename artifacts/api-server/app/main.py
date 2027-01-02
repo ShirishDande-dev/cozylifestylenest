@@ -26,9 +26,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Niche Bloom API",
+    title="The Daily Curator API",
     version="2.0.0",
-    description="FastAPI backend for the Niche Bloom multi-niche blogging platform.",
+    description="FastAPI backend for the The Daily Curator multi-niche blogging platform.",
     docs_url="/api/docs",
     redoc_url="/api/redoc",
     openapi_url="/api/openapi.json",
@@ -56,7 +56,7 @@ async def healthz() -> JSONResponse:
 async def index() -> JSONResponse:
     return JSONResponse(
         {
-            "name": "Niche Bloom API",
+            "name": "The Daily Curator API",
             "version": app.version,
             "docs": "/api/docs",
             "openapi": "/api/openapi.json",

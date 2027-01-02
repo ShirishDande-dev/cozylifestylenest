@@ -27,7 +27,7 @@ export default function PostPage() {
       setPost(p);
       setLoading(false);
       if (p) {
-        document.title = `${p.title} | Niche Bloom`;
+        document.title = `${p.title} | The Daily Curator`;
       }
     });
   }, [params.niche, params.slug]);
@@ -95,7 +95,7 @@ export default function PostPage() {
             image: post.coverImage,
             datePublished: post.date,
             keywords: post.tags.join(", "),
-            author: { "@type": "Organization", name: "Niche Bloom" },
+            author: { "@type": "Organization", name: "The Daily Curator" },
           }),
         }}
       />
@@ -136,7 +136,7 @@ export default function PostPage() {
               <div className="flex flex-wrap items-center gap-3 text-xs text-stone-400">
                 <time>{formatDate(post.date)}</time>
                 <span>·</span>
-                <span>Niche Bloom</span>
+                <span>The Daily Curator</span>
               </div>
             </header>
 
